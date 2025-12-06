@@ -15,6 +15,46 @@ body {
   display: flex;
   flex-direction: column;
 }
+/* Header & Footer*/
+header,
+footer {
+  text-align: center;
+  padding: 1.3rem 1rem;
+  color: #e5e7eb;
+}
+
+header {
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(30, 64, 175, 0.9));
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.03em;
+}
+
+header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+footer {
+  margin-top: auto;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+footer a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
 
 /* Main layout*/
 main {
