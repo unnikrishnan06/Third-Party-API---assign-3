@@ -57,3 +57,19 @@ async function getUser() {
     setButton(false);
   }
 }
+// show main user info
+function showUser(u) {
+  const fullName = `${u.name.title} ${u.name.first} ${u.name.last}`;
+  const loc = `${u.location.city}, ${u.location.country}`;
+
+  photo.src = u.picture.large;
+  photo.alt = fullName;
+  nameEl.textContent = fullName;
+  ageEl.textContent = u.dob.age;
+  placeEl.textContent = loc;
+  emailEl.textContent = u.email;
+  unameEl.textContent = u.login.username;
+  phoneEl.textContent = u.phone;
+
+  card.classList.remove("hidden");
+}
