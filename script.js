@@ -23,3 +23,37 @@ const historyList = document.getElementById("historyList");
 // last users storage
 let historyArr = [];
 const MAX_HISTORY = 5
+// get one user from the API
+async function getUser() {
+  let url = "https://randomuser.me/api/";
+
+  // add gender filter if selected
+  if (gender.value !== "") {
+    url += `?gender=${gender.value}`;
+  }
+
+  try {
+    setStatus("Loading...");
+    setButton(true);
+
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      throw new Error("network error");
+    }
+
+    const data = await res.json();
+    const user = data.results[0];
+
+    showUser(user);
+    addHistory(user);
+    setStatus("");
+
+  } catch (err) {
+    console.log(err);
+    setStatus("Error loading user. Please try again.", true);
+
+  } finally {
+    setButton(false);
+  }
+}
