@@ -73,3 +73,32 @@ function showUser(u) {
 
   card.classList.remove("hidden");
 }
+// add to history list
+function addHistory(u) {
+  const fullName = `${u.name.first} ${u.name.last}`;
+  const country = u.location.country;
+  const line = `${fullName} (${country})`;
+
+  historyArr.unshift(line); // add to front
+
+  if (historyArr.length > MAX_HISTORY) {
+    historyArr.pop();
+  }
+
+  showHistory();
+}
+
+// render history
+function showHistory() {
+  historyList.innerHTML = "";
+
+  historyArr.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.textContent = `${index + 1}. ${item}`;
+    historyList.appendChild(li);
+  });
+
+  if (historyArr.length > 0) {
+    historyBox.classList.remove("hidden");
+  }
+}
