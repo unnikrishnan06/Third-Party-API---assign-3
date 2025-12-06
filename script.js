@@ -102,3 +102,20 @@ function showHistory() {
     historyBox.classList.remove("hidden");
   }
 }
+
+// set status text
+function setStatus(msg, isError = false) {
+  status.textContent = msg;
+  status.classList.toggle("error", isError);
+}
+
+// set button loading state
+function setButton(isLoading) {
+  if (isLoading) {
+    btn.disabled = true;
+    btn.textContent = "Loading...";
+  } else {
+    btn.disabled = false;
+    btn.textContent = "Get New User";
+  }
+}
