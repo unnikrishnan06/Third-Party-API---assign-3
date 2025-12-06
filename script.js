@@ -119,3 +119,8 @@ function setButton(isLoading) {
     btn.textContent = "Get New User";
   }
 }
+// click event
+btn.addEventListener("click", getUser);
+
+// load user when page opens
+window.addEventListener("DOMContentLoaded", getUser);
